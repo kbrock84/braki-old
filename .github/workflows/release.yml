@@ -11,10 +11,15 @@ on:
 permissions:
   contents: read
 
+# This repository uses SHA-256, which the checkout only notices if git starts that way.
+env:
+  GIT_DEFAULT_HASH: sha256
+
 jobs:
   test:
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
