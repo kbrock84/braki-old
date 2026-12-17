@@ -1,0 +1,27 @@
+[package]
+name = "braki"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A small, bracket-driven diagramming language that renders to SVG or HTML."
+license = "Apache-2.0"
+repository = "https://github.com/kbrock84/braki"
+include = ["src", "docs", "README.md", "LICENSE"]
+
+[dependencies]
+ctrlc = { version = "3", features = ["termination"] }
+getrandom = "0.3"
+indexmap = "2"
+lexopt = "0.3"
+serde_json = "1"
+sha2 = "0.10"
+unicode-width = "0.2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[[bench]]
+name = "speed"
+harness = false

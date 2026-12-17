@@ -1,0 +1,26 @@
+// What there is, where it goes, and how it connects: three separate steps.
+diagram[Order platform](right)
+
+shopper  = user[Shopper]
+support  = user[Support]
+gateway  = api[Gateway]
+orders   = api[Orders]
+payments = api[Payments]
+catalog  = api[Catalog]
+shipping = api[Shipping]
+events   = queue[Events]
+order_db   = db[Orders DB]
+catalog_db = db[Catalog DB]
+
+column { {shopper}, {support} }
+group[Services](blue grid equal) {
+  {orders},  {payments}
+  {catalog}, {shipping}
+}
+group[Data](green column) { {order_db}, {events}, {catalog_db} }
+
+{shopper} -browse> {gateway}
+{support} > {gateway} > {orders}, {catalog}
+{orders} -charge> {payments} > {order_db}
+{shipping} <paid- {events}
+{catalog} > {catalog_db}

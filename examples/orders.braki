@@ -1,0 +1,32 @@
+// An event-driven backend: what people use, what runs, and where data ends up.
+diagram[Placing an order](right)
+
+phone   = phone[Mobile app]
+laptop  = laptop[Web shop]
+gateway = gateway[Gateway]
+orders  = service[Orders]
+events  = stream[Order events]
+stock   = worker[Stock]
+mailer  = function[Mailer]
+fraud   = ai[Fraud check]
+db      = db[Orders]
+cache   = cache[Stock levels]
+reports = warehouse[Reports]
+email   = email[Receipt]
+
+column { {phone}, {laptop} }
+group[Cloud](network blue) {
+  {gateway}
+  {orders}
+  {events}
+  {db}
+  column(equal) { {stock}, {mailer}, {fraud} }
+}
+column(left) { {cache}, {email}, {reports} }
+
+{phone}, {laptop} > {gateway} > {orders} > {events}
+{orders} -save> {db}
+{events} ~> {stock}, {mailer}, {fraud}
+{stock} > {cache}
+{mailer} > {email}
+{fraud} > {reports}

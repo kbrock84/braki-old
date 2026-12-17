@@ -1,0 +1,24 @@
+// The original sketch that braki grew from.
+
+// assign a var to simple node
+someThing = [some thing]
+
+// decision node
+validModel = if[is valid]
+
+// special node type for database node
+db[some database]<connection string on arrow-{someThing}
+
+// connect on a condition, otherwise raise an error
+{someThing}>{validModel:true}-save data>db[some database]
+                        {validModel:false}>err[invalid model provided!]
+
+// raw strings and interpolation
+msg="Yoo don't do that!"
+specialError = err["Hit a snag: ${msg}"]
+
+// custom node types
+basePath="./custom-nodes"
+myFancyNode=open("${basePath}/fancyNode.tsx")
+anotherNode=open("${basePath}/anotherNode.html")
+yetAnother=open("${basePath}/yetAnotherNode.braki")

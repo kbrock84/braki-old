@@ -1,0 +1,132 @@
+// The built-in types. They are ordinary braki, so a diagram can restyle or replace any of them.
+// A type that uses its own name gets the icon or the shape with that name.
+
+node  = (round gray)
+group = (round gray)
+edge  = (gray)
+
+// Steps
+start   = (pill green)
+end     = (pill gray)
+if      = (diamond yellow)
+ok      = (round green)
+err     = (octagon red)
+io      = (slant purple)
+process = (frame gray)
+approve = (approve green)
+wait    = (wait yellow)
+timer   = (timer yellow)
+goal    = (goal green)
+
+// Steps that braki can run
+input  = (edit purple)
+prompt = (ai teal)
+claude = (ai orange)
+gpt    = (ai green)
+grok   = (ai gray)
+run    = (terminal gray)
+ask    = (help yellow)
+
+// Writing
+note  = (page yellow)
+text  = (plain gray)
+table = (table blue)
+
+// People and places
+user   = (person purple)
+team   = (badge team purple)
+bot    = (badge bot teal)
+store  = (badge store orange)
+office = (badge office gray)
+home   = (badge home gray)
+place  = (badge place red)
+truck  = (badge truck orange)
+
+// Devices
+phone   = (badge phone gray)
+tablet  = (badge tablet gray)
+laptop  = (badge laptop gray)
+desktop = (badge desktop gray)
+watch   = (badge watch gray)
+tv      = (badge tv gray)
+printer = (badge printer gray)
+camera  = (badge camera gray)
+sensor  = (badge sensor gray)
+device  = (badge device gray)
+
+// What people see and do
+screen   = (window purple)
+browser  = (window web purple)
+app      = (app purple)
+web      = (web purple)
+form     = (form purple)
+click    = (click purple)
+login    = (login purple)
+search   = (search purple)
+cart     = (cart purple)
+payment  = (payment purple)
+edit     = (edit purple)
+upload   = (upload purple)
+download = (download purple)
+settings = (settings purple)
+review   = (review purple)
+calendar = (calendar purple)
+help     = (help purple)
+image    = (image purple)
+video    = (video purple)
+
+// Reaching people
+email = (email pink)
+chat  = (bubble pink)
+call  = (call pink)
+alert = (alert pink)
+
+// What runs
+api       = (hexagon teal)
+server    = (server teal)
+service   = (service teal)
+container = (container teal)
+cluster   = (cluster teal)
+function  = (function teal)
+worker    = (worker teal)
+gateway   = (gateway teal)
+balancer  = (balancer teal)
+network   = (network teal)
+ai        = (ai teal)
+cloud     = (cloud gray)
+
+// Messages between programs
+queue   = (tube orange)
+event   = (event orange)
+topic   = (topic orange)
+stream  = (stream orange)
+webhook = (webhook orange)
+
+// Data
+db        = (cylinder blue)
+cache     = (cache blue)
+bucket    = (bucket blue)
+warehouse = (warehouse blue)
+doc       = (page gray)
+docs      = (pages gray)
+file      = (file blue)
+folder    = (folder blue)
+log       = (log blue)
+chart     = (chart blue)
+
+// Keeping things safe
+lock     = (lock red)
+key      = (key red)
+shield   = (shield red)
+firewall = (firewall red)
+
+// Building software
+code     = (code gray)
+terminal = (terminal gray)
+repo     = (repo gray)
+pipeline = (pipeline gray)
+package  = (package gray)
+deploy   = (deploy gray)
+test     = (test gray)
+bug      = (bug gray)
+monitor  = (monitor gray)

@@ -1,0 +1,23 @@
+diagram[Checkout](down)
+
+shopper = user[Shopper]
+web     = [Web app | Next.js]
+valid   = if[cart valid?]
+problem = err[Show what's wrong]
+
+group[Backend](blue) {
+  api    = api[Orders API | Node 24]
+  jobs   = queue[Jobs]
+  worker = [Worker]
+  orders = db[Orders | Postgres]
+}
+
+async = (purple dashed)
+
+{shopper} -clicks buy> {web} > {valid}
+{valid:yes} -place order> {api} -save> {orders}
+{valid:no} >(red) {problem} ~try again> {web}
+{api} -receipt email>(async) {jobs} >(async) {worker}
+{worker} -mark sent> {orders}
+{worker} > cloud[Email provider](https://example.com)
+note[Retries 3 times] ~ {worker}

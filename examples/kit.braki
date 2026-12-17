@@ -1,0 +1,6 @@
+// Shared looks: load with use("./kit.braki")
+brand   = (#5b21b6)
+service = (hexagon brand solid)
+async   = (purple dashed)
+edge(gray)
+diagram(dark)

@@ -1,0 +1,12 @@
+// A small run to try first: it only reads this folder. Start it with `braki run first-run.braki --live`.
+diagram[Get to know a folder](down)
+
+start = [Start]
+tools = run("Check braki", "braki --version")
+look  = prompt("Look around", "List the files in this folder, open a few, and say what they are for in three short sentences.")
+right = ask("Is that right?", "${look}")
+
+{start} > {look} > {right}
+{start} > {tools} > {right}
+{right:yes} > ok[Done]
+{right:look again} > {look}

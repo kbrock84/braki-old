@@ -1,0 +1,84 @@
+# Tests every push. Pushing a tag such as v0.1.0 also builds every platform and
+# publishes to npm, which needs an NPM_TOKEN secret.
+name: release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: examples
+      - name: Check that every licence is permissive
+        if: runner.os == 'Linux'
+        run: |
+          cargo tree --locked --target all -e normal,build,dev --prefix none -f '{l}' | sed 's/ (\*)$//' | sort -u > licences.txt
+          cat licences.txt
+          if grep -vE '\b(MIT|Apache-2\.0|BSD-[23]-Clause|ISC|Zlib)\b' licences.txt; then exit 1; fi
+          if grep -E 'AND .*(GPL|MPL|EPL|CDDL)|(GPL|MPL|EPL|CDDL)[^ ]* AND' licences.txt; then exit 1; fi
+      - run: cargo test --locked -- --include-ignored
+      - run: cargo bench --locked
+
+  build:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        # Keep in step with npm/build.mjs.
+        include:
+          - { os: windows-latest, target: x86_64-pc-windows-msvc }
+          - { os: windows-latest, target: aarch64-pc-windows-msvc }
+          - { os: macos-latest, target: x86_64-apple-darwin }
+          - { os: macos-latest, target: aarch64-apple-darwin }
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-musl }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl }
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add ${{ matrix.target }}
+      - run: cargo build --release --locked --target ${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: |
+            target/${{ matrix.target }}/release/braki
+            target/${{ matrix.target }}/release/braki.exe
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Check that the tag matches Cargo.toml
+        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - run: node npm/build.mjs artifacts
+      # The platform packages go first, so that braki never points at one that doesn't exist.
+      - run: |
+          for package in npm/dist/braki-* npm/dist/braki; do
+            npm publish "./$package" --access public
+          done
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

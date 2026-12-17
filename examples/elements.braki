@@ -1,0 +1,53 @@
+// Every built-in element. Each name is also a look: [Anything](server) gets the same colour and icon.
+diagram[Elements](column left gap 22)
+
+group[Steps](grid gap 18x16) {
+  start[start], end[end], if[if], ok[ok], err[err], io[io], process[process], approve[approve], wait[wait], timer[timer]
+  goal[goal]
+}
+
+group[Steps that braki can run](grid gap 18x16) {
+  input[input], prompt[prompt], claude[claude], gpt[gpt], grok[grok], run[run], ask[ask]
+}
+
+group[Writing](grid gap 18x16) {
+  note[note], text[text], table[table | id: text]
+}
+
+group[People and places](grid gap 18x16) {
+  user[user], team[team], bot[bot], store[store], office[office], home[home], place[place], truck[truck]
+}
+
+group[Devices](grid gap 18x16) {
+  phone[phone], tablet[tablet], laptop[laptop], desktop[desktop], watch[watch], tv[tv], printer[printer], camera[camera], sensor[sensor], device[device]
+}
+
+group[What people see and do](grid gap 18x16) {
+  screen[screen], browser[browser], app[app], web[web], form[form], click[click], login[login], search[search], cart[cart], payment[payment]
+  edit[edit], upload[upload], download[download], settings[settings], review[review], calendar[calendar], help[help], image[image], video[video]
+}
+
+group[Reaching people](grid gap 18x16) {
+  email[email], chat[chat], call[call], alert[alert]
+}
+
+group[What runs](grid gap 18x16) {
+  api[api], server[server], service[service], container[container], cluster[cluster], function[function], worker[worker], gateway[gateway], balancer[balancer], network[network]
+  ai[ai], cloud[cloud]
+}
+
+group[Messages between programs](grid gap 18x16) {
+  queue[queue], event[event], topic[topic], stream[stream], webhook[webhook]
+}
+
+group[Data](grid gap 18x16) {
+  db[db], cache[cache], bucket[bucket], warehouse[warehouse], doc[doc], docs[docs], file[file], folder[folder], log[log], chart[chart]
+}
+
+group[Keeping things safe](grid gap 18x16) {
+  lock[lock], key[key], shield[shield], firewall[firewall]
+}
+
+group[Building software](grid gap 18x16) {
+  code[code], terminal[terminal], repo[repo], pipeline[pipeline], package[package], deploy[deploy], test[test], bug[bug], monitor[monitor]
+}

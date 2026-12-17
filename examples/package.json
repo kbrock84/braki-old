@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "description": "What .tsx node templates need. Diagrams without them need nothing.",
+  "dependencies": {
+    "esbuild": "^0.28.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

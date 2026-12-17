@@ -1,0 +1,34 @@
+// An agent workflow. Draw it with `braki ticket.braki`, or run it with `braki run ticket.braki`.
+diagram[Fix a ticket](down)
+
+ticket      = input("Which ticket?")
+investigate = claude("Investigate", "Investigate ticket ${ticket} in this repository, and summarise what causes it.")
+fix         = gpt("Fix it", "
+  Fix only this problem, with the smallest change that works:
+
+  ${investigate}
+
+  What went wrong last time, if anything:
+
+  ${tests.out}
+  ${review}
+")(can edit, up to 4)
+tests       = run("Run the tests", "cargo test")(up to 4)
+changes     = run("Show the changes", "git diff")(up to 4)
+review      = grok("Review", "
+  Do these changes fix the problem, and nothing else?
+
+  The problem: ${investigate}
+
+  The changes:
+  ${changes}
+")(up to 4)
+ship        = ask("Ship it?", "${review}")
+
+{investigate} > {fix} > {tests}
+{tests:ok} > {changes} > {review}
+{tests:failed} > {fix}
+{review:good} > {ship}
+{review:not yet} > {fix}
+{ship:yes} > ok[Ready to merge]
+{ship:no} > end[Leave it]

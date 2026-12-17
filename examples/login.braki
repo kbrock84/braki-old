@@ -1,0 +1,21 @@
+diagram[Logging in](sequence)
+
+user = user[User]
+app  = [App]
+auth = api[Auth]
+db   = db[Accounts]
+
+{user} -email and password> {app} -sign in> {auth}
+{auth} -find account> {db}
+{db} ~account~> {auth}
+{auth} -check password> {auth}
+{auth} - note[Slow on purpose: bcrypt]
+
+group[password is wrong](red) {
+  {auth} ~401~> {app}
+  {app} -"try again"> {user}
+}
+group[password is right](green) {
+  {auth} ~session token~> {app}
+  {app} -home page> {user}
+}

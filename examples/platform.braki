@@ -1,0 +1,24 @@
+use("./kit.braki")
+diagram[Platform](right)
+
+fancy  = open("./custom-nodes/fancyNode.tsx")
+card   = open("./custom-nodes/anotherNode.html")
+import = open("./custom-nodes/yetAnotherNode.braki")
+
+gateway = service[Gateway]
+
+platform = group[Platform] {
+  group[Core](blue) {
+    users  = service[Users]
+    orders = service[Orders]
+  }
+  group[Data](green outline dashed) {
+    store = db[Store]
+    nightly = import[transform]
+  }
+}
+
+[Browser], [Mobile] > {gateway} > {users}, {orders} > {store}
+{store} <> {nightly}
+{platform} -metrics>(async) fancy[Observability | traces, logs](teal)
+{gateway} > card[Audit log | kept for a year](orange)

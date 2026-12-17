@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>braki</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/page.css">
+<script src="/page.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="name">
+    <h1 id="title">braki</h1>
+    <p id="folder"></p>
+  </div>
+  <p id="status" role="status" data-state="idle">Connecting</p>
+  <p id="numbers"></p>
+  <button id="stop" hidden>Stop</button>
+</header>
+<main>
+  <!-- A diagram can hold HTML from other files. In here, its scripts don't run, and it can't draw over the questions. -->
+  <iframe id="diagram" title="The diagram" sandbox="allow-same-origin"></iframe>
+  <aside>
+    <section id="question" aria-live="assertive" hidden></section>
+    <section id="end" role="status" hidden></section>
+    <ul id="terms"></ul>
+    <div id="steps"></div>
+  </aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,8 @@
+diagram[Shop tables](right)
+
+users  = table[users | id: uuid | email: text | created: timestamp]
+orders = table[orders | id: uuid | user_id: uuid | total: money]
+lines  = table[order_lines | order_id: uuid | product_id: uuid | quantity: int]
+products = table[products | id: uuid | name: text | price: money](green)
+
+{users} -one to many> {orders} -one to many> {lines} <one to many- {products}

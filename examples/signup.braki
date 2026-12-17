@@ -1,0 +1,21 @@
+// A user flow: what someone sees, does and decides.
+diagram[Signing up]
+
+visitor = user[Visitor]
+landing = browser[Landing page]
+form    = form[Sign-up form | email and password]
+valid   = if[all filled in?]
+check   = email[Check your inbox]
+opened  = if[link opened?]
+remind  = timer[Wait a day]
+phone   = phone[Phone]
+code    = lock[Enter the code](purple)
+home    = screen[Your dashboard]
+done    = goal[Signed up]
+
+{visitor} > {landing} -click "Start free"> {form} > {valid}
+{valid:no} ~show what's missing~> {form}
+{valid:yes} > {check} > {opened}
+{opened:no} > {remind} ~send it again~> {check}
+{opened:yes} > {code} > {home} > {done}
+{phone} -text message> {code}
