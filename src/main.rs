@@ -15,6 +15,7 @@ const USAGE: &str = "braki - diagrams from brackets
   braki <file.braki>           draw it to <file>.svg
   braki <file.braki> -o x.html draw it to a named .svg or .html file
   braki check <file.braki>     report mistakes without writing anything
+  braki edit [folder]          connect this folder's .braki files to the editor at braki.dev
   braki run <file.braki>       run its steps, after showing you what they do
   braki guide                  print the language guide, e.g. for an LLM's prompt
 
@@ -28,7 +29,7 @@ Use - as the file to read from stdin, and -o - to write to stdout.
 
 When running:
       --live            show it on a page in your browser, and answer there
-      --no-open         don't open that page, only say where it is
+      --no-open         print the address instead of opening it (also for edit)
       --plan            only show what would run
       --set name=value  answer an input or a question, instead of being asked
       --agent <name>    claude, gpt or grok, for steps that say prompt
@@ -150,6 +151,8 @@ fn run() -> Result<ExitCode, String> {
             print(GUIDE)?;
             return Ok(ExitCode::SUCCESS);
         }
+        ["edit"] => return running::editor::serve(Path::new("."), arguments.settings.open),
+        ["edit", folder] => return running::editor::serve(Path::new(folder), arguments.settings.open),
         ["check"] => return Err("which file should be checked?".to_string()),
         ["run"] => return Err("which file should be run?".to_string()),
         ["check", input] => (true, false, input),

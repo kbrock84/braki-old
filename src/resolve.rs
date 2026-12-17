@@ -50,6 +50,7 @@ pub enum Piece {
 #[derive(Debug)]
 pub struct Group {
     pub id: String,
+    pub span: Span,
     pub label: String,
     pub look: Look,
     pub group: Option<String>,
@@ -61,6 +62,8 @@ pub struct Group {
 
 #[derive(Debug)]
 pub struct Edge {
+    /// Where the link starts, including when it joins several pairs.
+    pub start: usize,
     pub from: String,
     pub to: String,
     pub label: String,
@@ -441,6 +444,7 @@ impl Resolver<'_> {
                     let directed = link.left != link.right;
                     let outcome = if from.outcome.is_empty() && !directed { &to.outcome } else { &from.outcome };
                     let edge = Edge {
+                        start: link.start,
                         from: from.id.clone(),
                         to: to.id.clone(),
                         label: label.clone(),
@@ -546,7 +550,16 @@ impl Resolver<'_> {
         let group = group.map(str::to_string);
         if let Some(body) = &literal.body {
             let lines = Vec::new();
-            self.diagram.groups.push(Group { id: id.clone(), label, look, group, visible, placing, lines });
+            self.diagram.groups.push(Group {
+                id: id.clone(),
+                span: literal.span,
+                label,
+                look,
+                group,
+                visible,
+                placing,
+                lines,
+            });
             let lines = self.build(body, Some(&id));
             self.lines.push((Some(id.clone()), lines));
         } else {

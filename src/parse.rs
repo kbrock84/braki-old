@@ -58,6 +58,7 @@ pub enum NodeExpr {
 
 #[derive(Debug)]
 pub struct Link {
+    pub start: usize,
     pub left: bool,
     pub right: bool,
     pub dashed: bool,
@@ -479,13 +480,13 @@ impl Parser<'_> {
         let start = self.p;
         if self.peek() == Some(b'>') {
             self.p += 1;
-            return self.finish_link(false, true, false, None);
+            return self.finish_link(start, false, true, false, None);
         }
         let left = self.peek() == Some(b'<');
         if left {
             self.p += 1;
             if self.target_starts_at(self.p) {
-                return self.finish_link(true, false, false, None);
+                return self.finish_link(start, true, false, false, None);
             }
         }
         let mut dashed = false;
@@ -495,10 +496,10 @@ impl Parser<'_> {
         }
         if self.peek() == Some(b'>') {
             self.p += 1;
-            return self.finish_link(left, true, dashed, None);
+            return self.finish_link(start, left, true, dashed, None);
         }
         if self.target_starts_at(self.p) {
-            return self.finish_link(left, false, dashed, None);
+            return self.finish_link(start, left, false, dashed, None);
         }
 
         self.skip_spaces();
@@ -533,7 +534,7 @@ impl Parser<'_> {
                     Some(label) => label,
                     None => self.text_between(from, end)?,
                 };
-                return self.finish_link(left, c == b'>', dashed, Some(label));
+                return self.finish_link(start, left, c == b'>', dashed, Some(label));
             }
             if c == b'$' && self.byte(i + 1) == Some(b'{') {
                 i = self.find(b'}', i).unwrap_or(i);
@@ -549,8 +550,22 @@ impl Parser<'_> {
         }
     }
 
-    fn finish_link(&mut self, left: bool, right: bool, dashed: bool, label: Option<Text>) -> Parsed<Link> {
-        Ok(Link { left, right, dashed, label: label.filter(|l| !l.parts.is_empty()), looks: self.optional_looks()? })
+    fn finish_link(
+        &mut self,
+        start: usize,
+        left: bool,
+        right: bool,
+        dashed: bool,
+        label: Option<Text>,
+    ) -> Parsed<Link> {
+        Ok(Link {
+            start,
+            left,
+            right,
+            dashed,
+            label: label.filter(|l| !l.parts.is_empty()),
+            looks: self.optional_looks()?,
+        })
     }
 
     /// `[ ... ]`, split into sections at each `|`. A section is raw text, or a

@@ -3,6 +3,7 @@
 
 mod approvals;
 mod desk;
+pub mod editor;
 mod live;
 mod server;
 mod terminal;

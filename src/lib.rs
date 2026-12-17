@@ -8,6 +8,8 @@
 mod arrange;
 mod components;
 mod diagnostics;
+#[cfg(any(target_arch = "wasm32", test))]
+mod editor;
 mod files;
 mod icons;
 mod layers;

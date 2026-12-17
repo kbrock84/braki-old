@@ -1,0 +1,10 @@
+{
+  "name": "braki-editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve",
+    "test": "node build.mjs && node --test tests/*.test.mjs"
+  }
+}

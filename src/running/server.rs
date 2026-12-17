@@ -211,14 +211,14 @@ pub fn serve(hub: Arc<Hub>) -> Result<String, String> {
     Ok(address)
 }
 
-struct Received {
-    method: String,
-    path: String,
-    headers: HashMap<String, String>,
-    body: Vec<u8>,
+pub(super) struct Received {
+    pub method: String,
+    pub path: String,
+    pub headers: HashMap<String, String>,
+    pub body: Vec<u8>,
 }
 
-fn receive(stream: &TcpStream) -> io::Result<Received> {
+pub(super) fn receive(stream: &TcpStream) -> io::Result<Received> {
     let odd = || io::Error::from(io::ErrorKind::InvalidData);
     let mut reader = BufReader::new(stream);
     let mut head = reader.by_ref().take(MOST_HEAD);
@@ -303,7 +303,7 @@ fn respond(mut stream: TcpStream, hub: &Hub, key: &str, port: u16) -> io::Result
 }
 
 /// Takes as long for a wrong key as for the right one, so that time doesn't give it away.
-fn is_same(a: &str, b: &str) -> bool {
+pub(super) fn is_same(a: &str, b: &str) -> bool {
     a.len() == b.len() && a.bytes().zip(b.bytes()).fold(0, |odd, (a, b)| odd | (a ^ b)) == 0
 }
 
