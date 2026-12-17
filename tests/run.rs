@@ -397,6 +397,53 @@ impl Page {
 }
 
 #[test]
+#[ignore = "needs Node.js and loopback"]
+fn editor_saves_and_requests_a_separately_authorized_run() {
+    use serde_json::{Value, json};
+    let place = Place::new("editor");
+    let path = env::var_os("PATH").unwrap();
+    let path = env::join_paths(std::iter::once(place.0.join("bin")).chain(env::split_paths(&path))).unwrap();
+    let mut child = Command::new(env!("CARGO_BIN_EXE_braki"))
+        .args(["edit", "--no-open"])
+        .current_dir(place.work())
+        .env("PATH", path)
+        .env_remove("BRAKI_EDITOR_ORIGIN")
+        .env("BRAKI_HOME", place.0.join("home"))
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let mut log = BufReader::new(child.stderr.take().unwrap()).lines().map(Result::unwrap);
+    let link = log.find_map(|l| l.strip_prefix("https://braki.dev/#connect=").map(str::to_owned)).unwrap();
+    let (port, key) = link.split_once('.').unwrap();
+    let host = format!("127.0.0.1:{port}");
+    let request = |path: &str, origin: &str, token: &str, body: Value| {
+        let mut stream = TcpStream::connect(&host).unwrap();
+        let len = body.to_string().len();
+        write!(stream, "POST /{path} HTTP/1.1\r\nHost: {host}\r\nOrigin: {origin}\r\nX-Braki-Key: {token}\r\nContent-Length: {len}\r\n\r\n{body}").unwrap();
+        let mut reply = String::new();
+        stream.read_to_string(&mut reply).unwrap();
+        reply
+    };
+    let site = "https://braki.dev";
+    let empty = json!({});
+    assert!(request("files", site, "wrong", empty.clone()).starts_with("HTTP/1.1 403"));
+    assert!(request("files", "https://example.org", key, empty).starts_with("HTTP/1.1 403"));
+    let saved = request("save", site, key, json!({"name":"flow.braki","source":"ask(\"Proceed?\")"}));
+    let data: Value = serde_json::from_str(saved.split_once("\r\n\r\n").unwrap().1).unwrap();
+    let body = json!({"name":"flow.braki","version":data["version"]});
+    let reply = request("run", site, key, body);
+    assert!(reply.starts_with("HTTP/1.1 200") && !reply.contains('#'), "{reply}");
+    let address = log.find_map(|l| l.strip_prefix("answer on the page: ").map(str::to_owned)).unwrap();
+    let mut page = Page::open(&address);
+    assert_ne!(page.key, key);
+    assert_eq!(page.answer("yes")["question"], "Start?");
+    assert_eq!(page.answer("yes")["question"], "Proceed?");
+    assert_eq!(page.next("ended")["worked"], true);
+    child.kill().unwrap();
+    child.wait().unwrap();
+}
+
+#[test]
 #[ignore = "needs Node.js"]
 fn a_page_can_run_everything() {
     let place = Place::new("page");

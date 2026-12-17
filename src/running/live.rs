@@ -176,7 +176,7 @@ impl Worker for Watched<'_> {
 ///
 /// Other people on a shared computer can often see how programs were started, and with the key they could answer. So
 /// on those, the browser gets a file that only its owner can read, which leads to the page.
-fn show_page(address: &str, home: &Path) -> Result<Option<PathBuf>, String> {
+pub(super) fn show_page(address: &str, home: &Path) -> Result<Option<PathBuf>, String> {
     let (mut command, link) = if cfg!(windows) {
         let system = env::var("SystemRoot").unwrap_or_else(|_| r"C:\Windows".to_string());
         let mut command = Command::new(Path::new(&system).join("System32").join("rundll32.exe"));
